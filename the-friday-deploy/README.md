@@ -32,6 +32,9 @@ The baseline helped identify differences. The direct access test established whe
 **Why it matters:** Separating an application from its dependencies can add latency and inter-region data transfer costs. The financial impact depends on traffic volume and applicable pricing; a region mismatch alone does not establish a large bill.
 
 **Recommendation:** Confirm the location of the service’s dependencies and redeploy into the platform’s standard region.
+![New deployment overview, region redacted](images/01-new-deployment-region.png)
+
+![Production baseline overview, region redacted](images/02-production-baseline-region.png)
 
 ## 2. The Who — How Does It Authenticate?
 
@@ -44,6 +47,11 @@ The baseline helped identify differences. The direct access test established whe
 Stored credentials introduce handling, rotation, and disclosure risks. A managed identity allows a workload to authenticate without keeping an application-managed secret.
 
 **Recommendation:** Attach a user-assigned managed identity and grant only the storage permissions the application needs, at the narrowest practical scope. Update and validate the application’s authentication before removing the stored credential.
+![Production managed identity, identifiers redacted](images/03-production-managed-identity.png)
+
+![New app system-assigned identity disabled](images/04-new-app-system-identity.png)
+
+![New app has no user-assigned identity](images/05-new-app-user-identity.png)
 
 ## 3. The Leak — Where Does Its Data Sit?
 
@@ -56,8 +64,9 @@ Stored credentials introduce handling, rotation, and disclosure risks. A managed
 Blob-level anonymous access does not necessarily allow someone to list the container’s contents, but it does allow anonymous reads of individual blobs when their URLs are known. I did not establish that an outside party had accessed the file.
 
 **Recommendation:** Change the container to private immediately and verify that an unsigned request no longer returns the file. Review its contents for sensitive information, rotate any exposed credentials, and review available access logs.
+![Container anonymous access configuration](images/06-storage-anonymous-access.png)
 
-*Screenshot placement: Container access-level screenshot and the unauthenticated browser test. Redact container names, blob URLs, flags, and sensitive file contents. Keep the private-window indicator visible.*
+![Blob loaded in browser, URL and flag redacted](images/07-blob-browser-test.png)
 
 ## 4. The Door — Who Can Reach It?
 
@@ -68,7 +77,9 @@ Blob-level anonymous access does not necessarily allow someone to list the conta
 **Why it matters:** An unrestricted public endpoint increases the application’s reachable attack surface. Network reachability does not by itself prove that a function can be invoked without authentication, but it leaves an important protection absent.
 
 **Recommendation:** Restrict inbound access to the service’s intended callers and explicitly deny unmatched traffic. If the service should not receive public traffic, block public inbound access and validate the intended connection path.
+![Production baseline inbound deny rules](images/08-production-access-restrictions.png)
 
+![New app public access enabled without restrictions](images/09-new-app-networking.png)
 ## 5. The Call — What Gets Fixed Today?
 
 **Exposure beats hygiene. Active beats potential.**
