@@ -14,7 +14,7 @@ Contact: asettles777@protonmail.com · https://www.linkedin.com/in/andrew-settle
 | 1 | Operation Dead Deploy | Governance forensics, deployment audit trail | [Read write-up](operation-dead-deploy/)
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Read write-up](the-stolen-identity/)
 | 3 | Privilege Audit | RBAC and least privilege | [Read write-up](the-privilege-audit/)
-| 4 | Spin Up and Lock Down | Compute attack surface | coming, week 4 |
+| 4 | The Friday Deploy | Pre-production review: region, identity, storage exposure, inbound access | [Read write-up](the-friday-deploy/) |
 | 5 | Network the Operative | Network segmentation | coming, week 5 |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
