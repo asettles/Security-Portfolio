@@ -19,7 +19,7 @@ I checked the virtual network’s Subnets page and identified the workload subne
 
 ## 2. The NSG
 
-I checked the subnet’s network security group. Its inbound rules allow HTTPS from one specific source, followed by a custom catch-all deny rule above Azure’s defaults. Outbound traffic has no custom rules and relies on the default rules. The private endpoint’s address falls within the virtual network, so the default outbound virtual-network allow rule permits this connection. The inbound HTTPS exception controls a different direction of traffic.
+I checked the subnet’s network security group. Its inbound rules allow HTTPS from one specific source, followed by a custom deny rule for inbound Internet traffic above Azure’s defaults. Outbound traffic has no custom rules and relies on the default rules. The private endpoint’s address falls within the virtual network, so the default outbound virtual-network allow rule permits this connection. The inbound HTTPS exception controls a different direction of traffic.
 
 *Insert redacted inbound and outbound NSG screenshots here.*
 
