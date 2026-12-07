@@ -15,7 +15,7 @@ Contact: asettles777@protonmail.com · https://www.linkedin.com/in/andrew-settle
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Read write-up](the-stolen-identity/)
 | 3 | Privilege Audit | RBAC and least privilege | [Read write-up](the-privilege-audit/)
 | 4 | The Friday Deploy | Pre-production review: region, identity, storage exposure, inbound access | [Read write-up](the-friday-deploy/) |
-| 5 | Network the Operative | Network segmentation | | 5 | Network Like an Operative | Network trace: NSGs, routing, private endpoints, DNS | [Read write-up](network-like-an-operative/) |
+| 5 | Network Like an Operative | Network trace: NSGs, routing, private endpoints, DNS | [Read write-up](network-like-an-operative/) |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
